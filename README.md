@@ -1,182 +1,416 @@
-# SentinelShield AI — Agentic Real-Time Guardrail Firewall for LLM Security
+# SentinelShield AI
+### An Agentic Real-Time Guardrail Firewall for LLM Security
 
-SentinelShield AI is an AI-powered security layer designed to protect Large Language Model (LLM) applications from prompt injection, jailbreak attempts, prompt leakage, and potentially harmful inputs. It analyzes incoming requests and decides whether to **Allow, Rewrite, or Block** them before they reach the LLM.
+<p align="center">
+  <strong>Securing LLM Applications Through Intelligent Threat Detection, Intent-Preserving Rewriting & Adaptive Security Policies.</strong>
+</p>
 
-The project combines rule-based security checks, machine learning, semantic retrieval, and reinforcement learning to provide an additional layer of protection for LLM-powered applications.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi" />
+  <img src="https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit" />
+  <img src="https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql" />
+  <img src="https://img.shields.io/badge/FAISS-Semantic%20Search-00A67E" />
+  <img src="https://img.shields.io/badge/Deep%20Learning-Double%20DQN-orange" />
+  <img src="https://img.shields.io/badge/Docker-Deployment-2496ED?logo=docker" />
+</p>
 
-## Problem Statement
+---
 
-LLM applications can be vulnerable to malicious prompts, attempts to extract hidden instructions, and requests that bypass intended safety restrictions. Relying only on the underlying LLM to identify these attacks can be insufficient.
+## Overview
 
-SentinelShield AI addresses this problem by introducing a dedicated guardrail layer that evaluates incoming prompts before they are processed by an LLM.
+**SentinelShield AI** is an AI-powered security middleware designed to protect Large Language Model (LLM) applications against prompt injection, jailbreak attempts, prompt leakage, and potentially malicious instructions.
+
+It operates as an intelligent security layer between an application and its underlying language model.
+
+Instead of forwarding every incoming prompt directly to an LLM, SentinelShield evaluates the request using a combination of security rules, machine learning classifiers, semantic retrieval, and reinforcement learning-based decision policies.
+
+Based on the detected threat level and security context, the system takes one of three actions:
+
+- **ALLOW** – Accepts legitimate requests.
+- **REWRITE** – Safely transforms eligible requests while preserving their original intent.
+- **BLOCK** – Rejects requests identified as unsafe or malicious.
+
+The objective is not simply to detect malicious prompts, but to establish a controlled, measurable, and adaptable security layer for LLM-powered applications.
+
+## The Problem
+
+Large Language Models are increasingly integrated into chatbots, AI agents, enterprise applications, and automated workflows.
+
+However, these applications introduce security challenges:
+
+| Security Challenge | Description |
+|---|---|
+| Prompt Injection | Malicious instructions attempt to override the intended system behavior |
+| Jailbreak Attacks | Inputs attempt to bypass the model's safety restrictions |
+| Prompt Leakage | Attempts to extract hidden system instructions or confidential context |
+| Malicious Tool Requests | Untrusted instructions attempt to manipulate agent actions |
+| False Positives | Legitimate user requests may be incorrectly classified as malicious |
+| Intent Destruction | Aggressive filtering can remove useful information from legitimate prompts |
+
+Traditional keyword-based filtering is insufficient for understanding the context and intent of complex prompts.
+
+SentinelShield addresses these challenges through a multi-layered security architecture that combines detection, contextual analysis, controlled rewriting, and policy-based decision-making.
 
 ## Key Features
 
-- **Prompt Threat Detection:** Identifies prompt injection, jailbreak attempts, prompt leakage, and other suspicious inputs.
-- **Intelligent Decision System:** Classifies requests into Allow, Rewrite, or Block decisions based on security checks and model predictions.
-- **Controlled Prompt Rewriting:** Rewrites eligible prompts while preserving their original intent and checks the rewritten output before allowing it.
-- **Semantic Retrieval:** Uses embeddings and FAISS-based retrieval to identify relevant security examples.
-- **Reinforcement Learning:** Includes a learning-based policy for improving decisions using labelled feedback and offline training.
-- **Secure LLM Gateway:** Routes approved prompts to Gemini, with Groq as a fallback provider.
-- **Monitoring Dashboard:** Provides a Streamlit interface for monitoring requests, reviewing decisions, evaluating models, and managing API keys.
-- **Privacy-Aware Auditing:** Supports security monitoring using decision metadata, risk information, and request metrics without storing raw prompts by default.
+### 1. Multi-Layer Threat Detection
+- Identifies prompt injection and jailbreak patterns.
+- Detects suspicious instructions and prompt leakage attempts.
+- Combines rule-based checks with machine learning classification.
+- Evaluates incoming prompts before LLM execution.
 
-## How It Works
+### 2. Intelligent ALLOW / REWRITE / BLOCK Decisions
+- Evaluates security risks using multiple detection signals.
+- Applies policy constraints to determine the appropriate action.
+- Avoids treating every suspicious request as an automatic rejection.
+- Supports controlled handling of eligible requests.
 
-1. **Request:** An application sends a prompt to the SentinelShield API.
-2. **Detection:** The system normalizes the input and evaluates it using security rules, classifiers, and retrieval-based evidence.
-3. **Decision:** The policy determines whether the request should be allowed, rewritten, or blocked.
-4. **Validation:** Rewritten prompts undergo safety and intent-preservation checks.
-5. **LLM Processing:** Approved prompts are forwarded to the configured LLM provider.
-6. **Monitoring:** The dashboard displays request activity, decisions, latency, and evaluation results.
+### 3. Intent-Preserving Prompt Rewriting
+- Transforms unsafe or ambiguous instructions into safer alternatives.
+- Attempts to preserve the legitimate objective of the original request.
+- Performs safety and intent validation after rewriting.
+- Prevents unsafe rewritten prompts from being forwarded without validation.
+
+### 4. Semantic Retrieval with FAISS
+- Generates semantic embeddings using Sentence Transformers and MiniLM.
+- Uses FAISS for similarity-based retrieval.
+- Retrieves relevant security examples to support contextual analysis.
+- Goes beyond exact keyword matching.
+
+### 5. Reinforcement Learning-Based Security Policy
+- Incorporates learning-based policy mechanisms.
+- Uses Q-learning and Double DQN components.
+- Supports offline policy training and evaluation.
+- Uses security constraints to restrict unsafe actions.
+
+### 6. Secure LLM Gateway
+- Integrates Gemini as the primary LLM provider.
+- Supports Groq as a fallback provider.
+- Routes approved requests through the configured LLM gateway.
+- Applies security checks before and after LLM processing.
+
+### 7. Security Monitoring Dashboard
+The Streamlit dashboard provides dedicated interfaces for:
+
+- Live Monitoring
+- Playground
+- Review Queue
+- Evaluation
+- System Management
+
+It supports request monitoring, decision inspection, evaluation workflows, and security administration.
+
+### 8. Privacy-Aware Auditing
+- Supports security event tracking.
+- Records decision metadata, risk information, and request metrics.
+- Keeps raw prompt logging disabled by default.
+- Uses hashed API key storage.
+
+---
+
+## System Architecture
+
+SentinelShield follows a layered architecture in which incoming prompts pass through multiple security stages before reaching the language model.
+
+```mermaid
+flowchart TD
+    A["User / AI Application"] --> B["FastAPI Security Gateway"]
+
+    B --> C["Input Normalization"]
+
+    C --> D["Security Rules"]
+    C --> E["ML Threat Classifiers"]
+    C --> F["Semantic Retrieval"]
+
+    D --> G["Security Policy Engine"]
+    E --> G
+    F --> G
+
+    G --> H{"Security Decision"}
+
+    H -->|ALLOW| I["Safety Validation"]
+    H -->|REWRITE| J["Intent-Preserving Rewriter"]
+    H -->|BLOCK| K["Reject Request"]
+
+    J --> L["Rewrite Validation"]
+    L --> I
+
+    I --> M["LLM Gateway"]
+    M --> N["Gemini / Groq Fallback"]
+
+    N --> O["Output Validation"]
+    O --> P["Application Response"]
+
+    G --> Q["MySQL Audit & Metadata"]
+    M --> Q
+    K --> Q
+
+    R["Streamlit Dashboard"] --> Q
+    R --> S["Monitoring & Evaluation"]
+```
+
+## How SentinelShield Works
+
+The system follows a controlled request-processing lifecycle.
+
+| Stage | Processing | Purpose |
+|---|---|---|
+| 1. Request Intake | FastAPI Gateway | Receives incoming application prompts |
+| 2. Normalization | Input Processing | Prepares input for security analysis |
+| 3. Threat Detection | Rules + ML Classifiers | Identifies suspicious patterns and threats |
+| 4. Contextual Analysis | Embeddings + FAISS | Retrieves semantically relevant security examples |
+| 5. Policy Evaluation | Learning-Based Policy | Determines the appropriate security action |
+| 6. Decision | ALLOW / REWRITE / BLOCK | Controls how the request proceeds |
+| 7. Rewrite Validation | Safety + Intent Checks | Validates transformed prompts |
+| 8. LLM Execution | Gemini / Groq | Processes approved requests |
+| 9. Auditing | MySQL | Records relevant security metadata |
+| 10. Monitoring | Streamlit | Displays activity and evaluation insights |
+
+### Security Decision Lifecycle
+
+**ALLOW**
+
+Legitimate requests that satisfy security checks can proceed through the LLM gateway.
+
+**REWRITE**
+
+Eligible requests are transformed to remove unsafe instructions while retaining their legitimate intent. The rewritten prompt must pass validation before execution.
+
+**BLOCK**
+
+Requests that violate security constraints are rejected before reaching the underlying language model.
+
+---
 
 ## Technology Stack
 
-| Category | Technologies |
+| Layer | Technologies |
 |---|---|
 | Programming Language | Python |
-| Machine Learning | Scikit-learn, NumPy |
-| NLP & Embeddings | Sentence Transformers, MiniLM |
-| Semantic Retrieval | FAISS |
-| Reinforcement Learning | Q-Learning, Double DQN |
-| Backend API | FastAPI |
+| Backend | FastAPI |
 | Dashboard | Streamlit |
 | Database | MySQL |
-| LLM Providers | Gemini, Groq fallback |
-| Deployment | Docker, Docker Compose |
+| Machine Learning | Scikit-learn, NumPy |
+| NLP & Embeddings | Sentence Transformers, MiniLM |
+| Vector Search | FAISS |
+| Reinforcement Learning | Q-Learning, Double DQN |
+| LLM Integration | Google Gemini, Groq |
+| Containerization | Docker, Docker Compose |
 | Testing | Pytest |
 
-## Architecture
+## Repository Structure
 
 ```text
-LLM Application
-       |
-       v
-FastAPI Security Gateway
-       |
-       v
-Input Normalization
-       |
-       v
-Security Rules + ML Detection
-       |
-       v
-Semantic Retrieval + Policy
-       |
-       v
-Allow / Rewrite / Block
-       |
-       v
-Rewrite Validation
-       |
-       v
-Approved Prompt
-       |
-       v
-Gemini / Groq Fallback
-       |
-       v
-Output Validation
-       |
-       v
-Application Response
-
-Streamlit Dashboard
-       |
-       +-- Request Monitoring
-       +-- Security Audit
-       +-- Model Evaluation
-       +-- Policy Management
-       +-- API Key Management
+SentinelShield-AI/
+│
+├── .streamlit/
+│
+├── api/                  # FastAPI security gateway
+│
+├── classifiers/          # Threat detection models
+│
+├── configs/              # Configuration management
+│
+├── dashboard/            # Streamlit monitoring interface
+│
+├── datasets/             # Security datasets
+│
+├── docker/               # Docker configuration
+│
+├── docs/                 # Project documentation
+│
+├── embeddings/           # Embedding generation
+│
+├── evaluation/           # Model and policy evaluation
+│
+├── experiments/          # Experimental workflows
+│
+├── models/               # Trained model components
+│
+├── policy/               # Security decision policies
+│
+├── retrieval/            # FAISS semantic retrieval
+│
+├── rewriting/            # Prompt rewriting components
+│
+├── scripts/              # Utility and execution scripts
+│
+├── tests/                # Automated tests
+│
+├── validation/           # Safety and validation logic
+│
+├── .env.example          # Environment template
+├── docker-compose.yml
+├── requirements.txt
+├── requirements-core.txt
+├── requirements-dashboard.txt
+├── requirements-ml.txt
+└── README.md
 ```
 
-## Installation and Setup
+## API Documentation
+
+SentinelShield exposes REST APIs through FastAPI.
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/v1/guard` | Analyze an incoming prompt and generate a security decision |
+| POST | `/v1/rewrite` | Rewrite eligible prompts |
+| POST | `/v1/chat` | Securely process prompts through the LLM gateway |
+| POST | `/v1/chat/completions` | OpenAI-compatible chat interface |
+| POST | `/v1/guard/tool` | Evaluate agent and tool-call requests |
+| GET | `/v1/health` | Check API health |
+| GET | `/v1/metrics` | Access supported monitoring metrics |
+
+Protected endpoints require the configured API key or owner authentication.
+
+## Installation & Setup
 
 ### Prerequisites
 
-- Python 3.10 or a compatible version specified by the project
+- Python 3.10 or a compatible project-supported version
 - Git
-- Docker Desktop, for Docker-based deployment
-- API credentials for the configured LLM providers
+- Docker Desktop
+- MySQL configuration
+- Gemini and/or Groq API credentials
 
 ### 1. Clone the repository
 
 ```bash
 git clone https://github.com/PratikshaDharne/SentinelShield-AI.git
+
 cd SentinelShield-AI
 ```
 
 ### 2. Create a virtual environment
 
-**Windows PowerShell:**
-
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-### 3. Configure environment variables
+The repository also provides separate dependency files for core, dashboard, and machine learning components.
 
-Create your local `.env` file from the supplied example:
+### 4. Configure environment variables
+
+Create a local environment file:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Configure the required passwords, secrets, and LLM API keys in `.env`. Never commit this file to GitHub.
+Configure the required environment variables, including:
 
-### 4. Run the application
+- Database connection settings
+- Gemini API credentials
+- Groq API credentials
+- Application security settings
+- API authentication configuration
 
-For Docker-based deployment, use the repository's configured Docker Compose file and environment settings. The documented default service ports are:
+**Important:** Never commit your actual `.env` file or API credentials to GitHub.
 
-- **API:** `8130`
-- **Dashboard:** `8630`
-- **MySQL:** `3337`
+### 5. Start using Docker Compose
 
-For local development, follow the project's API and dashboard startup instructions in the repository.
+```bash
+docker compose up --build
+```
 
-## API Endpoints
+The documented default service ports are:
 
-| Endpoint | Purpose |
+| Service | Port |
+|---|---:|
+| FastAPI | 8130 |
+| Streamlit Dashboard | 8630 |
+| MySQL | 3337 |
+
+The actual service configuration is defined in `docker-compose.yml`.
+
+---
+
+## Testing & Evaluation
+
+SentinelShield includes testing and evaluation workflows for analyzing security behavior across different components.
+
+The evaluation process considers:
+
+| Evaluation Area | What It Measures |
 |---|---|
-| `POST /v1/guard` | Analyze a prompt and return a security decision |
-| `POST /v1/rewrite` | Rewrite an eligible prompt |
-| `POST /v1/chat` | Securely process a prompt through the LLM gateway |
-| `POST /v1/chat/completions` | Provide an OpenAI-compatible chat interface |
-| `POST /v1/guard/tool` | Evaluate agent and tool-call requests |
-| `GET /v1/health` | Check API health |
-| `GET /v1/metrics` | Access supported monitoring metrics |
+| Threat Detection | Ability to identify malicious prompts |
+| Classification | Performance of threat classification models |
+| False Positives | Legitimate prompts incorrectly flagged |
+| False Negatives | Malicious prompts incorrectly accepted |
+| Rewrite Validation | Safety of rewritten prompts |
+| Intent Preservation | Retention of legitimate user objectives |
+| Policy Evaluation | Quality of ALLOW / REWRITE / BLOCK decisions |
+| Latency | Time required for security processing |
 
-Protected endpoints require the appropriate API key or owner authentication.
+Automated tests are maintained under the `tests/` directory.
 
-## Security and Privacy
+Run the test suite using:
 
-- Raw prompt logging is disabled by default through the `LOG_RAW_PROMPTS` setting.
-- Audit records can store decision metadata, risk information, hashes, and latency.
+```bash
+pytest
+```
+
+Refer to the generated evaluation reports and experiment configurations for measured model performance.
+
+## Security & Privacy Considerations
+
+Security is a central design consideration throughout the project.
+
+- Raw prompt logging is disabled by default through `LOG_RAW_PROMPTS`.
+- Audit records focus on security metadata and request information.
 - API keys are stored in hashed form.
-- Rewritten prompts are checked before they are passed to the LLM.
-- Security rules and policy constraints limit which decisions the learning-based agent can make.
+- Rewritten prompts undergo validation before LLM execution.
+- Policy constraints restrict the actions available to the learning-based decision system.
+- Protected API endpoints require authentication.
 
-These mechanisms provide additional safeguards but do not guarantee protection against every possible attack.
+**Security disclaimer:** SentinelShield provides an additional defensive layer for LLM applications. It is an experimental security system and does not guarantee complete protection against all prompt injection, jailbreak, or adversarial attacks.
 
-## Testing and Evaluation
+## Future Enhancements
 
-The project includes automated tests and evaluation workflows for examining detection, rewriting, decision policies, and security behavior.
+Potential directions for extending SentinelShield include:
 
-Evaluation can cover:
+- Advanced multi-agent threat analysis.
+- Real-time adaptive security policy optimization.
+- Expanded adversarial prompt datasets.
+- Improved multilingual prompt threat detection.
+- Advanced tool-call and agent workflow protection.
+- Security analytics and anomaly detection.
+- Distributed deployment and scalable inference.
+- Continuous evaluation against emerging attack techniques.
 
-- Attack detection and recall
-- False-positive and false-negative rates
-- Rewrite safety and intent preservation
-- Model and policy comparisons
-- Request latency and performance
-- Robustness against unseen attack phrasing
+## Why SentinelShield?
 
-Model performance depends on the dataset, training configuration, and evaluation conditions. Refer to the generated evaluation reports for measured results and limitations.
+Most applications focus on what an LLM should generate. SentinelShield focuses on **whether an incoming instruction should be trusted in the first place.**
 
-## Project Goal
+By combining machine learning, semantic retrieval, reinforcement learning, and controlled prompt rewriting, the project explores a more structured approach to securing LLM-powered applications.
 
-SentinelShield AI aims to make LLM applications safer by placing a dedicated, measurable, and extensible security layer between users and language models.
+---
 
-**GitHub Repository:** https://github.com/PratikshaDharne/SentinelShield-AI
+## Author
+
+**Pratiksha Dharne**
+
+B.Tech – Artificial Intelligence & Data Science  
+Vishwakarma Institute of Technology, Pune
+
+- GitHub: [@PratikshaDharne](https://github.com/PratikshaDharne)
+- Project: [SentinelShield-AI](https://github.com/PratikshaDharne/SentinelShield-AI)
+- Portfolio: [Visit Portfolio](https://pratiksha-portfolio-e3i9ezzjr-pratikshadharne26-3388s-projects.vercel.app/)
+
+---
+
+<p align="center">
+  <strong>SentinelShield AI</strong>
+  <br/>
+  Building a safer security layer for the next generation of LLM applications.
+</p>
